@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Hell's Kitchen Drinking Game Bingo</title>
+    
+    <!-- Social sharing preview -->
+    <meta property="og:title" content="🔥 Hell's Kitchen Drinking Bingo" />
+    <meta property="og:description" content="Think you can survive Hell's Kitchen? Play this shared bingo drinking game with your friends!" />
+    <meta property="og:type" content="website" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0000 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        body.rage {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0); }
+            25% { transform: translate(6px, -6px); }
+            50% { transform: translate(-6px, 6px); }
+            75% { transform: translate(6px, 6px); }
+        }
+
+        body.tv {
+            font-size: 1.3em;
+        }
+
+        body.tv .instructions {
+            display: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #ff4444;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 15px rgba(255,0,0,.6);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #ffd700;
+            font-style: italic;
+        }
+
+        .ramsay-quote {
+            background: rgba(255, 68, 68, 0.2);
+            border-left: 4px solid #ff4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .controls {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .difficulty-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #444;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .difficulty-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #ff4444;
+            cursor: pointer;
+        }
+
+        .difficulty-slider::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #ff4444;
+            cursor: pointer;
+            border: none;
+        }
+
+        .difficulty-display {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-red {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-red:hover {
+            background: #cc0000;
+            transform: scale(1.05);
+        }
+
+        .btn-blue {
+            background: #4444ff;
+            color: white;
+        }
+
+        .btn-blue:hover {
+            background: #0000cc;
+            transform: scale(1.05);
+        }
+
+        .btn-gold {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .btn-gold:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .info-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .info-box.drinks {
+            background: rgba(255, 68, 68, 0.3);
+            border: 2px solid #ff4444;
+        }
+
+        .info-label {
+            color: #ffd700;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .drinks-emoji {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .bingo-board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 0 auto;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        .bingo-cell {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 3px solid #444;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.75em;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bingo-cell:hover {
+            border-color: #ff4444;
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .bingo-cell.marked {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            border-color: #ffd700;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .bingo-cell.free {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .bingo-cell.winning {
+            box-shadow: 0 0 25px gold;
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 12px gold; }
+            to { box-shadow: 0 0 30px red; }
+        }
+
+        .drink-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: bold;
+            border: 2px solid #ffd700;
+        }
+
+        .drink-badge.shot {
+            background: #ff0000;
+            animation: pulse-shot 1s infinite;
+        }
+
+        .drink-badge.double {
+            background: #ff6600;
+        }
+
+        @keyframes pulse-shot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .cell-text {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .win-message {
+            background: linear-gradient(135deg, #ffd700 0%, #ff4444 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px 0;
+            display: none;
+            animation: pulse 1s infinite;
+        }
+
+        .win-message.show {
+            display: block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .drink-legend {
+            background: rgba(255, 68, 68, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ff4444;
+        }
+
+        .drink-legend h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .legend-badge {
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+            border: 2px solid #ffd700;
+            flex-shrink: 0;
+        }
+
+        .legend-badge.shot {
+            background: #ff0000;
+        }
+
+        .legend-badge.double {
+            background: #ff6600;
+        }
+
+        .instructions {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .instructions h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .bingo-cell {
+                font-size: 0.65em;
+                padding: 5px;
+            }
+
+            .drink-badge {
+                width: 20px;
+                height: 20px;
+                font-size: 0.6em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bingo-cell {
+                font-size: 0.55em;
+                padding: 3px;
+            }
+
+            .drink-badge {
+                width: 18px;
+                height: 18px;
+                font-size: 0.55em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 HELL'S KITCHEN 🔥</h1>
+            <div class="subtitle">Drinking Game Bingo</div>
+        </header>
+
+        <div class="ramsay-quote" id="ramsayQuote">
+            "IT'S RAW! IT'S F**KING RAW!"
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="difficulty">Difficulty Level:</label>
+                <input type="range" id="difficulty" class="difficulty-slider" min="1" max="3" value="2">
+                <div class="difficulty-display">
+                    <span id="difficultyText">Medium</span> - 
+                    Need <span id="winCondition">5 in a row</span> to win
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-red" onclick="newRound()">New Round</button>
+                <button class="btn-blue" onclick="clearMarks()">Clear Marks</button>
+                <button class="btn-gold" onclick="shareGame()">📤 Share Game</button>
+                <button class="btn-gold" onclick="toggleTVMode()">📺 TV Mode</button>
+                <button class="btn-gold" onclick="resetGame()">Reset All</button>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <div class="info-box">
+                <div class="info-label">Round</div>
+                <div class="info-value" id="roundCounter">1</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">Marked</div>
+                <div class="info-value" id="markedCounter">0</div>
+            </div>
+            <div class="info-box drinks">
+                <div class="info-label">🍺 Drinks Taken</div>
+                <div class="info-value" id="drinksCounter">0</div>
+                <div class="drinks-emoji" id="drinksEmoji">Stay hydrated!</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">Total Rounds</div>
+                <div class="info-value" id="totalRounds">0</div>
+            </div>
+        </div>
+
+        <div class="drink-legend">
+            <h4>🍻 Drink Values:</h4>
+            <div class="legend-item">
+                <div class="legend-badge">1</div>
+                <span>= 1 sip/drink</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-badge double">2</div>
+                <span>= 2 drinks (special moments!)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-badge shot">🥃</div>
+                <span>= 1 SHOT (The cursed trinity: Risotto, Scallops, Beef Wellington)</span>
+            </div>
+        </div>
+
+        <div class="win-message" id="winMessage">
+            🏆 BINGO! EVERYONE DRINKS! 🏆
+        </div>
+
+        <div class="bingo-board" id="bingoBoard">
+            <!-- Cells will be generated by JavaScript -->
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Core Drinking Rules:</h3>
+            <ul>
+                <li><strong>Click a square</strong> when that moment happens → Drink the amount shown!</li>
+                <li><strong>🥃 SHOT squares</strong> (Risotto/Scallops/Wellington) = mandatory shot</li>
+                <li><strong>"IT'S RAW!"</strong> = 2 drinks if Gordon screams it</li>
+                <li><strong>Gordon says "Open/Close Hell's Kitchen!"</strong> = Everyone drinks 2</li>
+                <li><strong>Service shut down</strong> = Everyone drinks, host takes 2</li>
+                <li><strong>Someone eliminated</strong> = Everyone drinks to their memory</li>
+                <li><strong>Get BINGO</strong> = EVERYONE DRINKS 2!</li>
+            </ul>
+            
+            <h3 style="margin-top: 20px;">💀 HARD MODE (Black Jacket Phase):</h3>
+            <ul>
+                <li>Add +1 drink to EVERY square value</li>
+                <li>Every time anyone says "raw" = drink</li>
+                <li>Losing team in challenges = whole team drinks</li>
+                <li>Gordon storms off or throws something = everyone drinks</li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">⚠️ Pro Tips:</h3>
+            <ul>
+                <li><strong>Use beer or low-ABV drinks</strong> for first episodes</li>
+                <li><strong>Stay hydrated!</strong> Water between rounds</li>
+                <li><strong>Know your limits</strong> - this game gets intense fast</li>
+                <li><strong>Non-alcoholic mode</strong> works great with soda/juice!</li>
+                <li><strong>📤 Share the game</strong> - everyone gets the SAME board!</li>
+                <li><strong>📺 TV Mode</strong> - Hides instructions for cleaner viewing</li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">🎮 How to Play:</h3>
+            <ul>
+                <li><strong>Win conditions:</strong> Easy = 4 in a row | Medium = 5 in a row | Hard = Full blackout</li>
+                <li><strong>New Round:</strong> Fresh board after each BINGO (max 10 rounds)</li>
+                <li><strong>Clear Marks:</strong> Same board, reset progress</li>
+                <li><strong>Drink Counter:</strong> Tracks your total drinks for the night</li>
+                <li><strong>Free Space:</strong> Center square is always marked!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Hell's Kitchen moments with drink values [text, drinks, isShot]
+        const bingoItems = [
+            // Gordon's Catchphrases (1-2 drinks)
+            ["IT'S RAW!", 2, false],
+            ["GET OUT!", 1, false],
+            ["Shut it down!", 2, false],
+            ["Oh, come on!", 1, false],
+            ["You donkey!", 1, false],
+            ["You muppet!", 1, false],
+            ["Fuck off!", 1, false],
+            ["Seriously?", 1, false],
+            ["Back in line", 1, false],
+            ["Open/Close Hell's Kitchen!", 2, false],
+            ["Where's the lamb sauce?!", 1, false],
+            ["It's overcooked/dry!", 1, false],
+            ["This is embarrassing!", 1, false],
+            
+            // THE CURSED TRINITY (SHOTS!)
+            ["Scallops screwed up", 0, true],
+            ["Risotto disaster", 0, true],
+            ["Beef Wellington fail", 0, true],
+            
+            // Food Failures (1 drink)
+            ["Raw chicken served", 1, false],
+            ["Raw/burnt salmon", 1, false],
+            ["Undercooked meat", 1, false],
+            ["Food is ice cold", 1, false],
+            ["Too much/little seasoning", 1, false],
+            ["Wrong temp on protein", 1, false],
+            
+            // Service Disasters (1-2 drinks)
+            ["Service gets shut down", 2, false],
+            ["Customer walks out", 1, false],
+            ["Food thrown in trash", 1, false],
+            ["Gordon spits out food", 1, false],
+            ["Gordon smashes/throws plate", 1, false],
+            ["Team runs out of ingredient", 1, false],
+            ["Wrong order to table", 1, false],
+            ["Food returned by customer", 1, false],
+            ["Gordon brings team to dish", 1, false],
+            ["Two seconds, please!", 1, false],
+            
+            // Contestant Drama (1 drink)
+            ["Someone cries", 1, false],
+            ["Contestants blame each other", 1, false],
+            ["Someone lies about mistake", 1, false],
+            ["I've never made ___ before", 1, false],
+            ["Blame shifting in confession", 1, false],
+            ["Someone gets injured", 1, false],
+            ["Contestant has meltdown", 1, false],
+            ["Arguments between contestants", 1, false],
+            ["Not here to make friends", 1, false],
+            ["Talks about passion/being fighter", 1, false],
+            
+            // Elimination Drama (1-2 drinks)
+            ["Best of the Worst named", 1, false],
+            ["Gordon overrules nominations", 1, false],
+            ["Gordon eliminates non-nominee", 1, false],
+            ["Give me two names!", 1, false],
+            ["Jacket taken away", 1, false],
+            ["Picture catches fire", 1, false],
+            ["Dramatic plea to stay", 1, false],
+            ["Someone eliminated", 2, false],
+            
+            // Recurring Events (1 drink)
+            ["Blind taste test fail", 1, false],
+            ["Reward trip shown", 1, false],
+            ["Punishment duties", 1, false],
+            ["Celebrity/VIP diners", 1, false],
+            ["Gordon mentions Michelin stars", 1, false],
+            ["Contestant mentions home state", 1, false],
+            ["Comment about leadership", 1, false],
+            ["Bad pun in voiceover", 1, false],
+            ["Customer looks into kitchen", 1, false],
+            ["Night/morning dorm scene", 1, false],
+            
+            // Classic Moments (1-2 drinks)
+            ["Gordon questions nominees", 1, false],
+            ["Someone quits/walks out", 2, false],
+            ["Gordon storms off", 2, false]
+        ];
+
+        const ramsayQuotes = [
+            "IT'S RAW! IT'S F**KING RAW!",
+            "This is a really tough decision... 'cause you're both crap.",
+            "I wouldn't trust you running a bath, let alone a restaurant.",
+            "You surprise me how sh*tty you are.",
+            "My gran could do better! And she's dead!",
+            "This squid is so undercooked I can still hear it telling SpongeBob to f**k off!",
+            "You're so in denial, you need therapy!",
+            "Get out! GET OUT! All of you, GET OUT!",
+            "Even my daughter cooks better than you, and she's 4!",
+            "You added so much salt and pepper I can hear the dish singing 'Push It'.",
+            "There's enough garlic in here to kill every vampire in Europe.",
+            "Oh my God... leave it, leave it, leave it! Just f**king leave it!",
+            "I'm done! You, you, you, you, f**k off... GET OUT!",
+            "Hey. Hey, you. Come here. F**k off. Get out!",
+            "Take off your jacket and leave Hell's Kitchen.",
+            "Did you leave your brain in Vegas?",
+            "You're cooking in a burnt pan, you f**king dick!"
+        ];
+
+        // Seeded board for sharing
+        const params = new URLSearchParams(window.location.search);
+        const seed = params.get('seed') || Math.random().toString(36).slice(2);
+
+        function seededRandom(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash = hash & hash;
+            }
+            return Math.abs(Math.sin(hash) * 10000 % 1);
+        }
+
+        function seededShuffle(array, seedStr) {
+            const arr = [...array];
+            let currentIndex = arr.length;
+            let seedValue = 0;
+            
+            for (let i = 0; i < seedStr.length; i++) {
+                seedValue += seedStr.charCodeAt(i);
+            }
+            
+            while (currentIndex != 0) {
+                seedValue = (seedValue * 9301 + 49297) % 233280;
+                let randomIndex = Math.floor((seedValue / 233280) * currentIndex);
+                currentIndex--;
+                [arr[currentIndex], arr[randomIndex]] = [arr[randomIndex], arr[currentIndex]];
+            }
+            
+            return arr;
+        }
+
+        let currentRound = 1;
+        let totalRounds = 0;
+        let markedCount = 0;
+        let totalDrinks = 0;
+        let currentBoard = [];
+        let markedSet = new Set([12]); // Free space
+        let difficulty = 2;
+
+        function init() {
+            updateDifficultyDisplay();
+            newRound();
+            updateRamsayQuote();
+        }
+
+        function updateDifficultyDisplay() {
+            const slider = document.getElementById('difficulty');
+            const diffText = document.getElementById('difficultyText');
+            const winCond = document.getElementById('winCondition');
+            
+            difficulty = parseInt(slider.value);
+            
+            if (difficulty === 1) {
+                diffText.textContent = 'Easy';
+                winCond.textContent = '4 in a row';
+            } else if (difficulty === 2) {
+                diffText.textContent = 'Medium';
+                winCond.textContent = '5 in a row (BINGO!)';
+            } else {
+                diffText.textContent = 'Hard';
+                winCond.textContent = 'Full card (BLACKOUT!)';
+            }
+        }
+
+        document.getElementById('difficulty').addEventListener('input', updateDifficultyDisplay);
+
+        function newRound() {
+            if (currentRound > 10) {
+                alert("You've completed 10 rounds! Time to reset or take a break, Chef!");
+                return;
+            }
+
+            const shuffled = seededShuffle(bingoItems, seed + currentRound);
+            currentBoard = shuffled.slice(0, 24);
+            currentBoard.splice(12, 0, ['FREE SPACE', 0, false]);
+            
+            markedSet = new Set([12]);
+            markedCount = 1;
+            renderBoard();
+            updateCounters();
+            updateRamsayQuote();
+            document.getElementById('winMessage').classList.remove('show');
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('bingoBoard');
+            board.innerHTML = '';
+            
+            currentBoard.forEach((item, index) => {
+                const cell = document.createElement('div');
+                cell.className = 'bingo-cell';
+                cell.dataset.index = index;
+                
+                const text = item[0];
+                const drinks = item[1];
+                const isShot = item[2];
+                
+                if (markedSet.has(index)) {
+                    cell.classList.add('marked');
+                }
+                
+                if (text === 'FREE SPACE') {
+                    cell.classList.add('free');
+                    cell.innerHTML = '<div class="cell-text">FREE SPACE</div>';
+                } else {
+                    cell.innerHTML = `
+                        <div class="cell-text">${text}</div>
+                        ${drinks > 0 || isShot ? `<div class="drink-badge ${isShot ? 'shot' : drinks > 1 ? 'double' : ''}">${isShot ? '🥃' : drinks}</div>` : ''}
+                    `;
+                    cell.onclick = () => toggleCell(index);
+                }
+                
+                board.appendChild(cell);
+            });
+        }
+
+        function toggleCell(index) {
+            const isMarking = !markedSet.has(index);
+            
+            if (isMarking) {
+                markedSet.add(index);
+                markedCount++;
+                
+                const item = currentBoard[index];
+                const drinks = item[1];
+                const isShot = item[2];
+                
+                if (isShot) {
+                    totalDrinks += 1;
+                } else {
+                    totalDrinks += drinks;
+                }
+            } else {
+                markedSet.delete(index);
+                markedCount--;
+                
+                const item = currentBoard[index];
+                const drinks = item[1];
+                const isShot = item[2];
+                
+                if (isShot) {
+                    totalDrinks -= 1;
+                } else {
+                    totalDrinks -= drinks;
+                }
+            }
+            
+            renderBoard();
+            updateCounters();
+            checkWin();
+        }
+
+        function clearMarks() {
+            markedSet = new Set([12]);
+            markedCount = 1;
+            renderBoard();
+            updateCounters();
+            document.getElementById('winMessage').classList.remove('show');
+            
+            // Remove winning highlights
+            document.querySelectorAll('.bingo-cell.winning').forEach(cell => {
+                cell.classList.remove('winning');
+            });
+        }
+
+        function resetGame() {
+            if (confirm('Reset the entire game? This will start from Round 1 and reset drink counter.')) {
+                currentRound = 1;
+                totalRounds = 0;
+                totalDrinks = 0;
+                newRound();
+            }
+        }
+
+        function shareGame() {
+            const url = `${location.origin}${location.pathname}?seed=${seed}`;
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('🔥 Link copied! Share with friends - everyone gets the SAME board!');
+                }).catch(() => {
+                    promptManualCopy(url);
+                });
+            } else {
+                promptManualCopy(url);
+            }
+        }
+
+        function promptManualCopy(url) {
+            const message = `Share this link with your friends:\n\n${url}\n\n(Copy it manually if auto-copy didn't work)`;
+            prompt(message, url);
+        }
+
+        function toggleTVMode() {
+            document.body.classList.toggle('tv');
+        }
+
+        function updateCounters() {
+            document.getElementById('roundCounter').textContent = currentRound;
+            document.getElementById('markedCounter').textContent = markedCount;
+            document.getElementById('totalRounds').textContent = totalRounds;
+            document.getElementById('drinksCounter').textContent = totalDrinks;
+            
+            const emoji = document.getElementById('drinksEmoji');
+            if (totalDrinks === 0) {
+                emoji.textContent = 'Stay hydrated!';
+            } else if (totalDrinks < 5) {
+                emoji.textContent = '🍺 Getting started!';
+            } else if (totalDrinks < 10) {
+                emoji.textContent = '🍻 Feeling good!';
+            } else if (totalDrinks < 20) {
+                emoji.textContent = '🥴 Getting tipsy...';
+            } else if (totalDrinks < 30) {
+                emoji.textContent = '😵 You donkey!';
+            } else {
+                emoji.textContent = '💀 IT\'S F**KING RAW!';
+            }
+        }
+
+        function updateRamsayQuote() {
+            const quote = ramsayQuotes[Math.floor(Math.random() * ramsayQuotes.length)];
+            document.getElementById('ramsayQuote').textContent = `"${quote}"`;
+        }
+
+        function checkWin() {
+            const marked = Array.from({length: 25}, (_, i) => markedSet.has(i));
+            
+            let won = false;
+            let winningLine = [];
+
+            if (difficulty === 3) {
+                won = marked.every(m => m);
+                if (won) winningLine = Array.from({length: 25}, (_, i) => i);
+            } else {
+                const winLength = difficulty === 1 ? 4 : 5;
+                
+                // All possible lines
+                const lines = [
+                    // Rows
+                    [0,1,2,3,4], [5,6,7,8,9], [10,11,12,13,14], [15,16,17,18,19], [20,21,22,23,24],
+                    // Columns
+                    [0,5,10,15,20], [1,6,11,16,21], [2,7,12,17,22], [3,8,13,18,23], [4,9,14,19,24],
+                    // Diagonals
+                    [0,6,12,18,24], [4,8,12,16,20]
+                ];
+                
+                for (const line of lines) {
+                    // Check if all in line are marked
+                    if (line.every(i => marked[i])) {
+                        won = true;
+                        winningLine = line;
+                        break;
+                    }
+                    
+                    // For easy mode (4 in a row), check subsequences
+                    if (winLength === 4) {
+                        for (let start = 0; start <= line.length - 4; start++) {
+                            const subLine = line.slice(start, start + 4);
+                            if (subLine.every(i => marked[i])) {
+                                won = true;
+                                winningLine = subLine;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    if (won) break;
+                }
+            }
+            
+            if (won) {
+                showWin(winningLine);
+            }
+        }
+
+        function showWin(winningLine) {
+            document.getElementById('winMessage').classList.add('show');
+            document.body.classList.add('rage');
+            
+            // Highlight winning cells
+            winningLine.forEach(index => {
+                const cell = document.querySelector(`[data-index="${index}"]`);
+                if (cell) cell.classList.add('winning');
+            });
+            
+            totalRounds++;
+            totalDrinks += 2; // Everyone drinks for BINGO!
+            updateCounters();
+            
+            setTimeout(() => {
+                document.body.classList.remove('rage');
+            }, 500);
+            
+            setTimeout(() => {
+                if (currentRound < 10) {
+                    currentRound++;
+                    newRound();
+                } else {
+                    alert("🎉 You've completed all 10 rounds! Time to reset, Chef!");
+                }
+            }, 3000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
